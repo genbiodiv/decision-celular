@@ -47,7 +47,16 @@ export const UI_TEXT = {
     interpretation_stable: 'Status quo. The organism survives, but the balance of cooperation is fragile.',
     uni_trajectory: 'Unicellular Trajectory',
     multi_status: 'Multicellular Status',
-    uni_footer: 'Focus was on immediate reproductive success. Selfishness is a survival skill here.'
+    uni_footer: 'Focus was on immediate reproductive success. Selfishness is a survival skill here.',
+    explore_more: 'Explore More Concepts',
+    wiki_links: [
+      { label: 'Cellular Cooperation Theory', url: 'https://en.wikipedia.org/wiki/Biological_cooperation' },
+      { label: 'Apoptosis', url: 'https://en.wikipedia.org/wiki/Apoptosis' },
+      { label: 'Carcinogenesis', url: 'https://en.wikipedia.org/wiki/Carcinogenesis' },
+      { label: 'Metastasis', url: 'https://en.wikipedia.org/wiki/Metastasis' },
+      { label: 'Genomic Instability', url: 'https://en.wikipedia.org/wiki/Genomic_instability' },
+      { label: 'The Hallmarks of Cancer', url: 'https://en.wikipedia.org/wiki/The_Hallmarks_of_Cancer' }
+    ]
   },
   es: {
     title: 'Decisiones Celulares',
@@ -88,7 +97,16 @@ export const UI_TEXT = {
     interpretation_stable: 'Status quo. El organismo sobrevive, pero el equilibrio de la cooperación es frágil.',
     uni_trajectory: 'Trayectoria Unicelular',
     multi_status: 'Estado Multicelular',
-    uni_footer: 'El enfoque fue el éxito reproductivo inmediato. El egoísmo es una habilidad de supervivencia aquí.'
+    uni_footer: 'El enfoque fue el éxito reproductivo inmediato. El egoísmo es una habilidad de supervivencia aquí.',
+    explore_more: 'Explorar más conceptos',
+    wiki_links: [
+      { label: 'Teoría de la Cooperación Celular', url: 'https://es.wikipedia.org/wiki/Cooperación_biológica' },
+      { label: 'Apoptosis (Muerte Celular)', url: 'https://es.wikipedia.org/wiki/Apoptosis' },
+      { label: 'Carcinogénesis', url: 'https://es.wikipedia.org/wiki/Carcinogénesis' },
+      { label: 'Metástasis', url: 'https://es.wikipedia.org/wiki/Metástasis' },
+      { label: 'Inestabilidad Genómica', url: 'https://es.wikipedia.org/wiki/Inestabilidad_genómica' },
+      { label: 'Sellos del Cáncer (Hallmarks)', url: 'https://en.wikipedia.org/wiki/The_Hallmarks_of_Cancer' }
+    ]
   }
 };
 

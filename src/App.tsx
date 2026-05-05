@@ -55,9 +55,9 @@ const CellPopulation = ({
   const cellCount = isMulti ? 36 : 15;
   const cells = Array.from({ length: cellCount });
 
-  // Threshold for "dying" visuals
-  const isCritical = survival < 30;
-  const isDying = survival < 15;
+  // Thresholds
+  const isCritical = survival < 20;
+  const isExtremeCancer = cancer > 70;
 
   return (
     <div className="absolute inset-0 overflow-hidden pointer-events-none opacity-20 z-0">
@@ -68,20 +68,35 @@ const CellPopulation = ({
             const threshold = (survival / 100) * cellCount;
             const isDead = i > threshold && !isCancerous;
             
+            // Dynamic styling based on state
+            let bgColor = isDead ? '#94a3b8' : isCancerous ? '#f43f5e' : '#6366f1';
+            let borderRadius = isDead ? '20%' : isCancerous ? '30%' : '50%';
+            let scale = isDead ? 0.4 : isCancerous ? [1, 1.25, 1] : 1;
+
+            if (isCritical && !isDead && !isCancerous) {
+              bgColor = ['#6366f1', '#fbbf24', '#6366f1'] as any; // Flashing stress
+            }
+
+            if (isExtremeCancer && isCancerous) {
+              bgColor = '#be123c'; // Darker, angrier red
+              borderRadius = '10% 40% 20% 50%'; // Deformed shape
+              scale = [1, 1.4, 0.9, 1.1] as any; // Extreme pulsing
+            }
+
             return (
               <motion.div
                 key={i}
                 initial={{ scale: 1, opacity: 1 }}
                 animate={{ 
-                  scale: isDead ? 0.4 : isCancerous ? [1, 1.25, 1] : 1,
+                  scale: scale,
                   opacity: isDead ? 0.2 : 1,
-                  backgroundColor: isDead ? '#94a3b8' : isCancerous ? '#f43f5e' : '#6366f1',
-                  borderRadius: isDead ? '20%' : isCancerous ? '30%' : '50%',
-                  x: isCancerous ? (Math.random() - 0.5) * 15 : (isDying ? (Math.random() - 0.5) * 5 : 0),
-                  y: isCancerous ? (Math.random() - 0.5) * 15 : (isDying ? (Math.random() - 0.5) * 5 : 0),
+                  backgroundColor: bgColor,
+                  borderRadius: borderRadius,
+                  x: isExtremeCancer && isCancerous ? (Math.random() - 0.5) * 30 : isCancerous ? (Math.random() - 0.5) * 15 : (isCritical ? (Math.random() - 0.5) * 10 : 0),
+                  y: isExtremeCancer && isCancerous ? (Math.random() - 0.5) * 30 : isCancerous ? (Math.random() - 0.5) * 15 : (isCritical ? (Math.random() - 0.5) * 10 : 0),
                 }}
                 transition={{ 
-                  duration: isCancerous ? 1.2 : (isDead ? 2 : 3), 
+                  duration: isExtremeCancer && isCancerous ? 0.5 : isCancerous ? 1.2 : (isDead ? 2 : 3), 
                   repeat: Infinity,
                   ease: "easeInOut" 
                 }}
@@ -95,6 +110,8 @@ const CellPopulation = ({
           {cells.map((_, i) => {
             const cellSurvivalThreshold = (survival / 100) * cellCount;
             const isDead = i > cellSurvivalThreshold;
+
+            let cellColor = isCritical ? '#fbbf24' : '#10b981'; // Stress yellow or healthy green
 
             return (
               <motion.div
@@ -111,13 +128,14 @@ const CellPopulation = ({
                   rotate: isDead ? 0 : [0, 360],
                   scale: isDead ? [1, 2, 0] : undefined,
                   opacity: isDead ? [1, 1, 0] : 1,
+                  backgroundColor: isDead ? '#f43f5e' : (isCritical ? ['#fbbf24', '#f59e0b', '#fbbf24'] : cellColor) as any,
                 }}
                 transition={{ 
                   duration: isDead ? 0.8 : Math.max(2, 15 - (survival / 10)), 
                   repeat: isDead ? 0 : Infinity,
                   ease: isDead ? "easeOut" : "linear"
                 }}
-                className={`absolute w-8 h-8 rounded-full bg-emerald-500 shadow-lg ${isDead ? 'bg-rose-400' : ''}`}
+                className="absolute w-8 h-8 rounded-full shadow-lg"
               />
             );
           })}
@@ -283,6 +301,11 @@ export default function App() {
   const [isDecisionResolved, setIsDecisionResolved] = useState(false);
 
   const currentChallenge = CHALLENGES[currentRound];
+
+  const shuffledChoices = useMemo(() => {
+    if (!currentChallenge) return [];
+    return [...currentChallenge.choices].sort(() => Math.random() - 0.5);
+  }, [currentChallenge]);
 
   const handleStart = () => setGameState(GameState.HOW_TO_PLAY);
   const handleProceedToGame = () => setGameState(GameState.GAME);
@@ -507,7 +530,7 @@ export default function App() {
                     </div>
                     
                     <div className="flex flex-wrap justify-center md:justify-end gap-2 shrink-0">
-                      {currentChallenge.choices.map((choice) => (
+                      {shuffledChoices.map((choice) => (
                         <button
                           key={choice.id}
                           disabled={isDecisionResolved}
@@ -621,6 +644,24 @@ export default function App() {
                 {t.play_again}
                 <RotateCcw className="w-5 h-5" />
               </button>
+            </div>
+          </div>
+
+          <div className="mb-12">
+            <h4 className="text-xl font-black text-slate-900 mb-6 uppercase tracking-widest text-center">{t.explore_more}</h4>
+            <div className="flex flex-wrap justify-center gap-3">
+              {t.wiki_links.map((link: { label: string, url: string }, idx: number) => (
+                <a 
+                  key={idx}
+                  href={link.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-6 py-3 bg-white border border-slate-200 rounded-full text-sm font-bold text-slate-700 hover:bg-indigo-600 hover:text-white hover:border-indigo-600 transition-all shadow-sm flex items-center gap-2 group"
+                >
+                  {link.label}
+                  <ArrowRight className="w-4 h-4 opacity-0 group-hover:opacity-100 transform -translate-x-2 group-hover:translate-x-0 transition-all" />
+                </a>
+              ))}
             </div>
           </div>
 
