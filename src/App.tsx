@@ -496,9 +496,11 @@ export default function App() {
                 >
                   <div className="flex flex-col md:flex-row items-center gap-6">
                     <div className="flex-1 text-center md:text-left">
-                      <h3 className="text-lg font-black text-slate-900 leading-tight uppercase tracking-tight mb-1">
-                        {currentChallenge.title[lang]}
-                      </h3>
+                      <div className="flex items-center justify-center md:justify-start gap-2 mb-1">
+                        <h3 className="text-lg font-black text-slate-900 leading-tight uppercase tracking-tight">
+                          {currentChallenge.title[lang]}
+                        </h3>
+                      </div>
                       <p className="text-xs text-slate-500 leading-relaxed max-w-md mx-auto md:mx-0">
                         {currentChallenge.description[lang]}
                       </p>

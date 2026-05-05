@@ -108,6 +108,7 @@ export interface Choice {
 
 export interface Challenge {
   id: string;
+  intensity: 'low' | 'medium' | 'high';
   title: { en: string; es: string };
   description: { en: string; es: string };
   choices: Choice[];
@@ -116,6 +117,7 @@ export interface Challenge {
 export const CHALLENGES: Challenge[] = [
   {
     id: 'nutrients',
+    intensity: 'low',
     title: { en: 'Nutrients are Abundant', es: 'Nutrientes Abundantes' },
     description: { 
       en: 'The surrounding environment is rich with resources. How do you respond?',
@@ -126,7 +128,7 @@ export const CHALLENGES: Challenge[] = [
         id: 'divide',
         text: { en: 'Divide immediately', es: 'Dividirse inmediatamente' },
         unicellular: {
-          survival: 15,
+          survival: 10,
           cooperation: 0,
           cancer: 0,
           feedback: {
@@ -136,8 +138,8 @@ export const CHALLENGES: Challenge[] = [
         },
         multicellular: {
           survival: 5,
-          cooperation: -10,
-          cancer: 15,
+          cooperation: -5,
+          cancer: 10,
           feedback: {
             en: 'Unregulated growth violates tissue signals and initiates tumor formation.',
             es: 'El crecimiento no regulado viola las señales del tejido e inicia la formación de tumores.'
@@ -158,8 +160,8 @@ export const CHALLENGES: Challenge[] = [
         },
         multicellular: {
           survival: 10,
-          cooperation: 15,
-          cancer: -5,
+          cooperation: 10,
+          cancer: -2,
           feedback: {
             en: 'Coordinating with tissue needs ensures stable growth and health.',
             es: 'Coordinar con las necesidades del tejido asegura un crecimiento estable y salud.'
@@ -170,10 +172,11 @@ export const CHALLENGES: Challenge[] = [
   },
   {
     id: 'dna-damage',
+    intensity: 'high',
     title: { en: 'DNA Damage Occurs', es: 'Daño en el ADN' },
     description: { 
-      en: 'Critical internal machinery has been corrupted by stress or radiation.',
-      es: 'La maquinaria interna crítica ha sido corrompida por el estrés o la radiación.'
+      en: 'Critical internal machinery has been corrupted by stress or radiation. This is a critical failure point.',
+      es: 'La maquinaria interna crítica ha sido corrompida. Este es un punto de fallo crítico.'
     },
     choices: [
       {
@@ -189,9 +192,9 @@ export const CHALLENGES: Challenge[] = [
           }
         },
         multicellular: {
-          survival: -5,
-          cooperation: -20,
-          cancer: 25,
+          survival: -10,
+          cooperation: -25,
+          cancer: 35,
           feedback: {
             en: 'Replicating damage is the hallmark of genomic instability in cancer.',
             es: 'Replicar el daño es el sello de la inestabilidad genómica en el cáncer.'
@@ -211,9 +214,9 @@ export const CHALLENGES: Challenge[] = [
           }
         },
         multicellular: {
-          survival: 10,
-          cooperation: 20,
-          cancer: -15,
+          survival: 15,
+          cooperation: 25,
+          cancer: -20,
           feedback: {
             en: 'Sacrificing one damaged cell protects the whole body from mutation.',
             es: 'Sacrificar una célula dañada protege a todo el cuerpo de la mutación.'
@@ -224,6 +227,7 @@ export const CHALLENGES: Challenge[] = [
   },
   {
     id: 'space-crowded',
+    intensity: 'medium',
     title: { en: 'Space is Crowded', es: 'Espacio Agotado' },
     description: { 
       en: 'There is no more physical room in the immediate area.',
@@ -265,7 +269,7 @@ export const CHALLENGES: Challenge[] = [
           }
         },
         multicellular: {
-          survival: 10,
+          survival: 15,
           cooperation: 15,
           cancer: -5,
           feedback: {
@@ -278,6 +282,7 @@ export const CHALLENGES: Challenge[] = [
   },
   {
     id: 'attachment',
+    intensity: 'medium',
     title: { en: 'Losing Attachment', es: 'Perdiendo Adherencia' },
     description: { 
       en: 'You have become physically detached from your customary surface.',
@@ -299,7 +304,7 @@ export const CHALLENGES: Challenge[] = [
         multicellular: {
           survival: -5,
           cooperation: -20,
-          cancer: 25,
+          cancer: 30,
           feedback: {
             en: 'Cells should die when detached. Avoiding this is "Anoikis Resistance".',
             es: 'Las células deben morir al desprenderse. Evitar esto es la "Resistencia a la Anoikis".'
@@ -321,7 +326,7 @@ export const CHALLENGES: Challenge[] = [
         multicellular: {
           survival: 15,
           cooperation: 15,
-          cancer: -5,
+          cancer: -10,
           feedback: {
             en: 'Staying anchored ensures the cell remains in its proper tissue layer.',
             es: 'Mantenerse anclado asegura que la célula permanezca en su capa de tejido adecuada.'
@@ -332,6 +337,7 @@ export const CHALLENGES: Challenge[] = [
   },
   {
     id: 'stress-signals',
+    intensity: 'low',
     title: { en: 'Stress Signals Increase', es: 'Aumento de Señales de Estrés' },
     description: { 
       en: 'Environmental signals indicate high toxicity or heat.',
@@ -386,17 +392,18 @@ export const CHALLENGES: Challenge[] = [
   },
   {
     id: 'death-signal',
+    intensity: 'high',
     title: { en: 'A Death Signal Appears', es: 'Aparece Señal de Muerte' },
     description: { 
-      en: 'Neighboring cells are releasing "FasL" molecules, ordering you to die.',
-      es: 'Las células vecinas liberan moléculas "FasL", ordenándote morir.'
+      en: 'Neighboring cells are sending orders to die. This is the ultimate test of cooperation.',
+      es: 'Las células vecinas ordenan morir. Esta es la prueba definitiva de cooperación.'
     },
     choices: [
       {
         id: 'block-death',
         text: { en: 'Block death signal', es: 'Bloquear señal de muerte' },
         unicellular: {
-          survival: 15,
+          survival: 20,
           cooperation: 0,
           cancer: 0,
           feedback: {
@@ -405,9 +412,9 @@ export const CHALLENGES: Challenge[] = [
           }
         },
         multicellular: {
-          survival: -10,
-          cooperation: -25,
-          cancer: 30,
+          survival: -15,
+          cooperation: -30,
+          cancer: 40,
           feedback: {
             en: 'Ignoring instructive suicide commands leads to aggressive tumor growth.',
             es: 'Ignorar las órdenes instructivas de suicidio lleva a un crecimiento tumoral agresivo.'
@@ -428,8 +435,8 @@ export const CHALLENGES: Challenge[] = [
         },
         multicellular: {
           survival: 5,
-          cooperation: 20,
-          cancer: -15,
+          cooperation: 30,
+          cancer: -25,
           feedback: {
             en: 'Obedience to the collective ensures the organism\'s survival.',
             es: 'La obediencia al colectivo asegura la supervivencia del organismo.'
@@ -440,6 +447,7 @@ export const CHALLENGES: Challenge[] = [
   },
   {
     id: 'resources-limited',
+    intensity: 'low',
     title: { en: 'Resources become Limited', es: 'Recursos Limitados' },
     description: { 
       en: 'Nutrients are scarce. The area is becoming a desert.',
@@ -460,8 +468,8 @@ export const CHALLENGES: Challenge[] = [
         },
         multicellular: {
           survival: -5,
-          cooperation: -20,
-          cancer: 15,
+          cooperation: -15,
+          cancer: 12,
           feedback: {
             en: 'Hoarding at the expense of other tissues starves the organism.',
             es: 'Acaparar a expensas de otros tejidos mata de hambre al organismo.'
@@ -483,10 +491,10 @@ export const CHALLENGES: Challenge[] = [
         multicellular: {
           survival: 10,
           cooperation: 20,
-          cancer: -10,
+          cancer: -5,
           feedback: {
             en: 'Metabolic restraint allows the whole organism to survive through lean times.',
-            es: 'La moderación metabólica permite que todo el organismo sobreviva los tiempos difíciles.'
+            es: 'La moderación metabólica permite que todo el organismo sobrevive los tiempos difíciles.'
           }
         }
       }
@@ -494,6 +502,7 @@ export const CHALLENGES: Challenge[] = [
   },
   {
     id: 'neighbor-inhibitory',
+    intensity: 'medium',
     title: { en: 'Neighboring Inhibitory Signals', es: 'Señales Inhibidoras Vecinas' },
     description: { 
       en: 'Surrounding cells are telling you to remain in "G0" (not dividing).',
@@ -515,7 +524,7 @@ export const CHALLENGES: Challenge[] = [
         multicellular: {
           survival: -5,
           cooperation: -20,
-          cancer: 20,
+          cancer: 25,
           feedback: {
             en: 'Insensitivity to anti-growth signals is a core hallmark of cancer cells.',
             es: 'La insensibilidad a las señales anticrecimiento es un sello clave de las células cancerosas.'
@@ -537,7 +546,7 @@ export const CHALLENGES: Challenge[] = [
         multicellular: {
           survival: 15,
           cooperation: 15,
-          cancer: -5,
+          cancer: -10,
           feedback: {
             en: 'Respecting tissue structure keeps the organ functioning smoothly.',
             es: 'Respetar la estructura del tejido mantiene el órgano funcionando correctamente.'
