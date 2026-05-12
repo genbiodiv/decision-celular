@@ -54,6 +54,21 @@ The simulation provides direct links to Wikipedia for deeper dives into:
 *   Metastasis
 *   The Hallmarks of Cancer
 
+## 🎮 Challenges & Decision Matrix
+
+Each challenge represents a critical biological crossroads where unicellular and multicellular interests diverge.
+
+| Challenge | Intensity | Choices | Ecological/Biological Context |
+| :--- | :--- | :--- | :--- |
+| **Nutrients Abundant** | Low | Divide vs. Wait | **Uni**: Rapid growth secures resources. <br> **Multi**: Regulated growth prevents tumors. |
+| **DNA Damage** | High | Keep Dividing vs. Self-Destruct | **Uni**: Transferring mutations is better than dying. <br> **Multi**: Apoptosis protects the organism from cancer. |
+| **Space is Crowded** | Medium | Push vs. Stop Dividing | **Uni**: Competing for space is vital. <br> **Multi**: Contact inhibition maintains organ structure. |
+| **Losing Attachment** | Medium | Divide Anyway vs. Reattach | **Uni**: Survival is independent of anchorage. <br> **Multi**: "Anoikis resistance" is a precursor to metastasis. |
+| **Stress Signals** | Low | Survival Mode vs. Coordinated Repair | **Uni**: Internal hardening for resilience. <br> **Multi**: Cooperation with the immune system is vital. |
+| **Death Signal** | High | Block Signal vs. Accept Death | **Uni**: Self-preservation is the only rule. <br> **Multi**: Instructed suicide is the ultimate cooperative test. |
+| **Resource Famine** | Low | Hoard vs. Reduce Activity | **Uni**: Selfishness handles scarcity. <br> **Multi**: Metabolic restraint preserves the whole organism. |
+| **Inhibitory Signals** | Medium | Ignore vs. Obey | **Uni**: Rivals' signals should be bypassed. <br> **Multi**: Anti-growth signals are fundamental controls. |
+
 ---
 
 *This project was built to illustrate that cancer is not merely a "disease" in the traditional sense, but an evolutionary breakdown of the cooperative contract required for multicellularity.*
