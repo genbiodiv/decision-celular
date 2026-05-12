@@ -1,20 +1,59 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# Decisiones Celulares (Cell Decisions)
 
-# Run and deploy your AI Studio app
+**Decisiones Celulares** is an interactive, educational simulation designed to explore the biological tension between unicellular survival and multicellular cooperation. The game illustrates how behaviors that are adaptive for independent cells can become pathological (cancerous) when performed within a multicellular organism.
 
-This contains everything you need to run your app locally.
+## 🧬 The Core Premise
 
-View your app in AI Studio: https://ai.studio/apps/b5d72f9b-1e4e-4b4c-afbd-db8383e08a66
+Every decision we make as an organism is, at its root, a decision made by trillions of cells. However, cells carry an evolutionary "legacy" of billions of years as independent, unicellular actors. 
 
-## Run Locally
+In this simulation, you face a series of biological challenges. Every choice you make is applied simultaneously to two different worlds:
+1.  **Unicellular World**: An environment where the cell is an independent competitor. Success is measured by immediate reproductive survival.
+2.  **Multicellular World**: A social collective (an organism). Success is measured by cooperation and the prevention of unregulated growth.
 
-**Prerequisites:**  Node.js
+## 🕹️ Gameplay Mechanics
 
+### Split-View Simulation
+The screen is divided into two panels:
+*   **Left (Unicellular)**: Shows a population of independent emerald green cells. Their goal is to persist and expand.
+*   **Right (Multicellular)**: Shows a structured tissue of purple cells. Their goal is to maintain homeostasis and function as a unit.
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+### Real-time Metric Feedback
+*   **Survival**: The ability of the lineage or the organism to endure.
+*   **Cooperation**: For multicellular systems, this represents alignment with tissue signals. For unicellular systems, it's often a liability.
+*   **Cancer Risk**: Exclusive to the multicellular context. It tracks how close the tissue is to losing control over its constituent cells.
+
+### Dynamic Visualizations
+The population animations respond directly to your performance:
+*   **Cell Stress**: When survival drops below 20%, cells flash yellow/amber and tremble, indicating metabolic or environmental distress.
+*   **Apoptosis & Mortality**: When survival is low, individual cells "explode" (scale up and fade out) or appear smaller and static (dead).
+*   **Cancerous Transformation**: High cancer risk (>70%) triggers significant visual shifts. Cancerous cells turn a deep, "angry" red, lose their circular symmetry, and pulse aggressively with irregular rhythms.
+
+## 🧪 Biological Concepts Explored
+
+The challenges are based on real cellular checkpoints and survival strategies:
+
+*   **Apoptosis**: Programmed cell death. Crucial for multicellular health (removing damaged cells) but fatal for a unicellular actor.
+*   **Contact Inhibition**: The ability of cells to stop dividing when they touch neighbors (Quiescence). Ignoring this is a hallmark of cancer.
+*   **Anoikis Resistance**: The requirement for "anchorage" to a surface. Cancer cells often develop the ability to survive while floating, a precursor to **Metastasis**.
+*   **Genomic Instability**: Choosing to divide despite DNA damage secures a unicellular legacy but introduces mutations that drive cancer.
+*   **Hallmarks of Cancer**: The game references the seminal work by Hanahan and Weinberg, exploring traits like insensitivity to anti-growth signals and evading death signals.
+
+## 🛠️ Technical Implementation
+
+*   **Framework**: [React 18+](https://react.dev/) via Vite.
+*   **Styling**: [Tailwind CSS](https://tailwindcss.com/) for a clean, modern, "medical-tech" aesthetic.
+*   **Animations**: [Framer Motion (motion/react)](https://motion.dev/) for high-performance SVG and DOM animations representing cell behavior.
+*   **Icons**: [Lucide-React](https://lucide.dev/) for intuitive UI symbology.
+*   **I18n**: Full bilingual support (English/Spanish) with Spanish as the default entry point.
+
+## 📚 Further Exploration
+
+The simulation provides direct links to Wikipedia for deeper dives into:
+*   Carcinogenesis
+*   Biological Cooperation
+*   Metastasis
+*   The Hallmarks of Cancer
+
+---
+
+*This project was built to illustrate that cancer is not merely a "disease" in the traditional sense, but an evolutionary breakdown of the cooperative contract required for multicellularity.*
